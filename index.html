@@ -2,10 +2,15 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Armazém do Serra Loja | Vinhoss, Bebidas Especiais e Presentes em Juiz de Fora</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Armazém do Serra Loja | Vinhos, Bebidas Especiais e Presentes em Juiz de Fora</title>
   <meta name="description" content="Armazém do Serra Loja em Juiz de Fora: vinhos, espumantes, cervejas especiais, produtos gourmet e presentes escolhidos para cada ocasião. Fale pelo WhatsApp e receba uma indicação personalizada.">
   <meta name="author" content="Armazém do Serra Loja">
+  <meta name="theme-color" content="#0f0b09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="logo.png" type="image/png">
 </head>
@@ -14,11 +19,12 @@
   <div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-description">
     <div class="age-gate-card">
       <div class="age-gate-logo" aria-hidden="true">
-        <img src="logo.png" alt="">
+        <img src="logo.png" alt="" width="150" height="150">
       </div>
 
       <div class="age-gate-content" id="age-gate-content">
-        <h2 id="age-gate-title">Você tem mais de 18 anos?</h2>
+        <p class="age-gate-eyebrow">Armazém do Serra · Juiz de Fora</p>
+        <h2 id="age-gate-title">Você tem mais de 18&nbsp;anos?</h2>
         <p id="age-gate-description">Confirme sua idade para acessar o conteúdo do site.</p>
 
         <div class="age-gate-actions">
@@ -49,7 +55,7 @@
     <div class="container header-container">
       <a class="brand" href="#inicio" aria-label="Ir para o início da página">
         <span class="brand-mark-logo" aria-hidden="true">
-          <img src="logo.png" alt="">
+          <img src="logo.png" alt="" width="150" height="150">
         </span>
         <span class="brand-text">
           <span class="brand-name">Armazém do Serra</span>
@@ -58,7 +64,6 @@
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-navigation">
-        <span></span>
         <span></span>
         <span></span>
       </button>
@@ -73,7 +78,7 @@
         <a href="#faq">FAQ</a>
       </nav>
 
-      <a class="button button-primary header-cta" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Gostaria%20de%20ajuda%20para%20escolher%20uma%20bebida%20ou%20presente." target="_blank" rel="noopener noreferrer">
+      <a class="button button-outline header-cta" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Gostaria%20de%20ajuda%20para%20escolher%20uma%20bebida%20ou%20presente." target="_blank" rel="noopener noreferrer">
         Falar no WhatsApp
       </a>
     </div>
@@ -93,12 +98,22 @@
     <section class="hero-section" id="inicio" aria-labelledby="hero-title">
       <div class="container hero-container">
         <div class="hero-content">
-          <h1 id="hero-title">Produtos com cuidado para cada ocasião</h1>
-          <p class="hero-description">
+          <p class="hero-eyebrow" data-hero="meta">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            Vinhos &amp; bebidas especiais · Juiz de Fora
+          </p>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="line"><span>Produtos com</span></span>
+            <span class="line"><span>cuidado para</span></span>
+            <span class="line"><span>cada <em>ocasião</em></span></span>
+          </h1>
+
+          <p class="hero-description" data-hero="copy">
             Vinhos, espumantes, cervejas especiais, produtos gourmet e kits de presente com curadoria para jantares, encontros, celebrações e momentos que merecem bom gosto.
           </p>
 
-          <div class="hero-actions action-row action-row-three">
+          <div class="hero-actions action-row action-row-three" data-hero="actions">
             <a class="button button-primary" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Gostaria%20de%20ajuda%20para%20escolher%20uma%20bebida%20ou%20presente." target="_blank" rel="noopener noreferrer">
               Falar no WhatsApp
             </a>
@@ -112,64 +127,72 @@
         </div>
 
         <figure class="hero-visual">
-          <img src="hero.png" alt="Mesa elegante com vinhos e taças em uma ocasião especial">
-          <figcaption>
+          <div class="hero-arch" data-hero="image">
+            <img src="assets/hero.jpg" alt="Adega iluminada com garrafas de vinho organizadas em nichos de madeira" width="563" height="1115" fetchpriority="high">
+          </div>
+          <figcaption data-hero="caption">
             <span>Não precisa entender de vinho</span>
-            <p>Conte o momento, o gosto e o orçamento.</p> A loja cuida de todo o resto para você.
+            <p>Conte o momento, o gosto e o orçamento. A loja cuida de todo o resto para você.</p>
           </figcaption>
         </figure>
       </div>
+
+      <div class="container hero-ribbon" data-hero-ribbon aria-hidden="true">
+        <span>Vinhos</span>
+        <span>Espumantes</span>
+        <span>Cervejas especiais</span>
+        <span>Gourmet</span>
+        <span>Presentes</span>
+      </div>
     </section>
 
-    <section class="about-section" id="sobre">
-      <div class="about-container">
+    <section class="about-section" id="sobre" aria-labelledby="about-title">
+      <div class="container">
+        <div class="chapter">
+          <span class="chapter-index">01</span>
+          <span class="section-eyebrow">Sobre a loja</span>
+        </div>
+
         <div class="about-intro">
-          <div class="about-heading">
-            <span class="section-eyebrow">Sobre a loja</span>
-            <h2>Uma curadoria elegante e sem complicação</h2>
-            <div class="about-divider"></div>
+          <h2 id="about-title">Uma curadoria elegante e <em>sem complicação</em></h2>
+
+          <div class="about-text">
+            <p>
+              O Armazém do Serra reúne vinhos, bebidas especiais, produtos
+              e presentes escolhidos com cuidado para diferentes momentos.
+            </p>
+
+            <p>
+              Aqui, você encontra uma experiência acolhedora e consultiva — seja
+              para escolher um rótulo para jantar, montar um presente especial ou
+              descobrir algo novo sem precisar falar difícil.
+            </p>
           </div>
+        </div>
 
-          <div class="about-content">
-            <div class="about-text">
-              <p>
-                O Armazém do Serra reúne vinhos, bebidas especiais, produtos
-                e presentes escolhidos com cuidado para diferentes momentos.
-              </p>
+        <div class="about-cards">
+          <article class="about-card">
+            <span class="about-card-index" aria-hidden="true">i.</span>
+            <h3>Curadoria</h3>
+            <p>Rótulos e produtos escolhidos com critério.</p>
+          </article>
 
-              <p>
-                Aqui, você encontra uma experiência acolhedora e consultiva — seja
-                para escolher um rótulo para jantar, montar um presente especial ou
-                descobrir algo novo sem precisar falar difícil.
-              </p>
-            </div>
+          <article class="about-card">
+            <span class="about-card-index" aria-hidden="true">ii.</span>
+            <h3>Bom gosto</h3>
+            <p>Opções para presentear, receber bem ou brindar.</p>
+          </article>
 
-            <div class="about-cards">
-              <article class="about-card">
-                <h3>Curadoria</h3>
-                <div class="card-divider"></div>
-                <p>Rótulos e produtos escolhidos com critério.</p>
-              </article>
-
-              <article class="about-card">
-                <h3>Bom gosto</h3>
-                <div class="card-divider"></div>
-                <p>Opções para presentear, receber bem ou brindar.</p>
-              </article>
-
-              <article class="about-card">
-                <h3>Atendimento humano</h3>
-                <div class="card-divider"></div>
-                <p>Ajuda simples para escolher com confiança.</p>
-              </article>
-            </div>
-          </div>
+          <article class="about-card">
+            <span class="about-card-index" aria-hidden="true">iii.</span>
+            <h3>Atendimento humano</h3>
+            <p>Ajuda simples para escolher com confiança.</p>
+          </article>
         </div>
 
         <div class="about-brands">
           <div class="brands-heading">
             <h2>Marcas selecionadas para quem valoriza boas escolhas</h2>
-            <div class="about-divider about-divider-light"></div>
             <p>
               Trabalhamos com marcas reconhecidas e produtos escolhidos para
               diferentes ocasiões.
@@ -178,23 +201,23 @@
 
           <div class="brands-grid">
             <article class="brand-card">
-              <img class="brand-logo" src="valduga.png" alt="Logo Casa Valduga">
+              <img class="brand-logo" src="valduga.png" alt="Logo Casa Valduga" loading="lazy" width="2242" height="1008">
             </article>
 
             <article class="brand-card">
-              <img class="brand-logo" src="madeira.png" alt="Logo Casa Madeira">
+              <img class="brand-logo" src="madeira.png" alt="Logo Casa Madeira" loading="lazy" width="630" height="276">
             </article>
 
             <article class="brand-card">
-              <img class="brand-logo" src="Domno.png" alt="Logo Domno">
+              <img class="brand-logo" src="Domno.png" alt="Logo Domno" loading="lazy" width="392" height="152">
             </article>
 
             <article class="brand-card">
-              <img class="brand-logo" src="Leopoldina.png" alt="Logo Cervejaria Leopoldina">
+              <img class="brand-logo" src="Leopoldina.png" alt="Logo Cervejaria Leopoldina" loading="lazy" width="260" height="162">
             </article>
 
             <article class="brand-card">
-              <img class="brand-logo" src="pontonero.png" alt="Logo Ponto Nero">
+              <img class="brand-logo" src="pontonero.png" alt="Logo Ponto Nero" loading="lazy" width="1831" height="745">
             </article>
           </div>
 
@@ -212,58 +235,81 @@
 
     <section class="products-section section-padding" id="produtos" aria-labelledby="products-title">
       <div class="container">
-        <div class="section-heading section-heading-centered">
-          <p class="section-kicker">Produtos e soluções</p>
-          <h2 id="products-title">Escolhas para receber, presentear e celebrar</h2>
+        <div class="section-heading section-heading-split">
+          <div>
+            <div class="chapter">
+              <span class="chapter-index">02</span>
+              <span class="section-eyebrow">Produtos e soluções</span>
+            </div>
+            <h2 id="products-title">Escolhas para receber, presentear e <em>celebrar</em></h2>
+          </div>
           <p class="section-intro">
             Da garrafa certa para o jantar ao kit que impressiona, a loja ajuda você a encontrar uma opção adequada e com personalidade.
           </p>
         </div>
 
         <div class="products-grid">
-          <article class="product-card">
-            <img class="product-image" src="vinhos.jpg" alt="Garrafas de vinho organizadas em uma curadoria elegante">
+          <article class="product-card product-card-feature">
+            <div class="product-media">
+              <img class="product-image" src="assets/vinhos.jpg" alt="Garrafas de vinho organizadas em uma curadoria elegante" loading="lazy" width="1100" height="733">
+            </div>
             <div class="product-card-content">
+              <span class="product-index" aria-hidden="true">01</span>
               <h3>Vinhos selecionados</h3>
               <p>Rótulos nacionais e importados para jantares, presentes e momentos especiais.</p>
             </div>
           </article>
 
           <article class="product-card">
-            <img class="product-image" src="Espumantes.jpg" alt="Taças e garrafa em momento de celebração com espumante">
+            <div class="product-media">
+              <img class="product-image" src="assets/espumantes.jpg" alt="Taças e garrafa em momento de celebração com espumante" loading="lazy" width="1100" height="734">
+            </div>
             <div class="product-card-content">
+              <span class="product-index" aria-hidden="true">02</span>
               <h3>Espumantes</h3>
               <p>Opções elegantes para brindar conquistas, encontros e celebrações.</p>
             </div>
           </article>
 
           <article class="product-card">
-            <img class="product-image" src="Cervejas.jpg" alt="Cerveja especial servida em copo com garrafa ao lado">
+            <div class="product-media">
+              <img class="product-image" src="assets/cervejas.jpg" alt="Cerveja especial servida em copo com garrafa ao lado" loading="lazy" width="1100" height="734">
+            </div>
             <div class="product-card-content">
+              <span class="product-index" aria-hidden="true">03</span>
               <h3>Cervejas especiais</h3>
               <p>Escolhas com personalidade para quem gosta de sabores diferentes.</p>
             </div>
           </article>
 
           <article class="product-card">
-            <img class="product-image" src="Gourmet.png" alt="Produtos gourmet selecionados para compor uma mesa especial">
+            <div class="product-media">
+              <img class="product-image" src="assets/gourmet.jpg" alt="Produtos gourmet selecionados para compor uma mesa especial" loading="lazy" width="625" height="458">
+            </div>
             <div class="product-card-content">
+              <span class="product-index" aria-hidden="true">04</span>
               <h3>Produtos gourmet</h3>
               <p>Itens especiais para compor mesas, harmonizações e experiências.</p>
             </div>
           </article>
 
           <article class="product-card">
-            <img class="product-image" src="presentes.png" alt="Composição de presente com vinho e embalagem elegante">
+            <div class="product-media">
+              <img class="product-image" src="assets/presentes.jpg" alt="Composição de presente com vinho e embalagem elegante" loading="lazy" width="900" height="600">
+            </div>
             <div class="product-card-content">
+              <span class="product-index" aria-hidden="true">05</span>
               <h3>Presentes e kits</h3>
               <p>Composições personalizadas para surpreender com bom gosto.</p>
             </div>
           </article>
 
           <article class="product-card">
-            <img class="product-image" src="Curadoria.jpg" alt="Mesa com bebidas e composição gourmet para ocasião especial">
+            <div class="product-media">
+              <img class="product-image" src="assets/curadoria.jpg" alt="Mesa com bebidas e composição gourmet para ocasião especial" loading="lazy" width="1400" height="788">
+            </div>
             <div class="product-card-content">
+              <span class="product-index" aria-hidden="true">06</span>
               <h3>Curadoria por ocasião</h3>
               <p>Você conta o momento, o gosto e o orçamento. A loja ajuda a escolher.</p>
             </div>
@@ -284,15 +330,18 @@
     <section class="gifts-section section-padding" id="presentes" aria-labelledby="gifts-title">
       <div class="container gallery-layout">
         <div class="gallery-grid" aria-label="Galeria de produtos e momentos">
-          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80" alt="Seleção de garrafas de vinho em ambiente acolhedor">
-          <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80" alt="Taça de vinho sendo servida">
-          <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=900&q=80" alt="Mesa com bebida e composição gourmet">
-          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=80" alt="Momento de celebração com bebidas especiais">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80" alt="Seleção de garrafas de vinho em ambiente acolhedor" loading="lazy" width="900" height="600">
+          <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80" alt="Taça de vinho sendo servida" loading="lazy" width="900" height="600">
+          <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=900&q=80" alt="Mesa com bebida e composição gourmet" loading="lazy" width="900" height="600">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=80" alt="Momento de celebração com bebidas especiais" loading="lazy" width="900" height="600">
         </div>
 
         <div class="gallery-content">
-          <p class="section-kicker">Presentes com bom gosto</p>
-          <h2 id="gifts-title">Para quando você quer presentear bem, mas não quer escolher no escuro</h2>
+          <div class="chapter">
+            <span class="chapter-index">03</span>
+            <span class="section-eyebrow">Presentes com bom gosto</span>
+          </div>
+          <h2 id="gifts-title">Para quando você quer presentear bem, mas não quer escolher <em>no escuro</em></h2>
           <p>
             A loja pode sugerir combinações de bebidas e produtos de acordo com o perfil de quem vai receber, a ocasião e o valor que você deseja investir.
           </p>
@@ -317,29 +366,32 @@
     <section class="process-section section-padding" id="como-funciona" aria-labelledby="process-title">
       <div class="container">
         <div class="section-heading section-heading-centered">
-          <p class="section-kicker">Como funciona</p>
-          <h2 id="process-title">Escolher fica mais fácil com a gente</h2>
+          <div class="chapter chapter-centered">
+            <span class="chapter-index">04</span>
+            <span class="section-eyebrow">Como funciona</span>
+          </div>
+          <h2 id="process-title">Escolher fica mais fácil <em>com a gente</em></h2>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-number">01</span>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">01</span>
             <h3>Você conta a ocasião</h3>
             <p>Jantar, presente, encontro, celebração ou aquele momento especial em casa.</p>
-          </article>
+          </li>
 
-          <article class="step-card">
-            <span class="step-number">02</span>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">02</span>
             <h3>Compartilha gosto e orçamento</h3>
             <p>Pode ser algo leve, marcante, clássico ou simplesmente uma boa surpresa.</p>
-          </article>
+          </li>
 
-          <article class="step-card">
-            <span class="step-number">03</span>
+          <li class="step-card">
+            <span class="step-number" aria-hidden="true">03</span>
             <h3>A loja indica a opção ideal</h3>
             <p>Você recebe uma sugestão prática, cuidadosa e adequada ao momento.</p>
-          </article>
-        </div>
+          </li>
+        </ol>
 
         <div class="section-actions action-row">
           <a class="button button-light" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Quero%20ajuda%20para%20escolher%20uma%20op%C3%A7%C3%A3o%20ideal." target="_blank" rel="noopener noreferrer">
@@ -353,14 +405,19 @@
     </section>
 
     <section class="location-section section-padding" id="loja" aria-labelledby="location-title">
-      <div class="container location-layout location-layout-donor">
-        <div class="location-content location-card-donor">
-          <p class="section-kicker">Loja física</p>
-          <h2 id="location-title">No São Mateus, pertinho de você</h2>
+      <div class="container location-layout">
+        <div class="location-content">
+          <div class="chapter">
+            <span class="chapter-index">05</span>
+            <span class="section-eyebrow">Loja física</span>
+          </div>
+          <h2 id="location-title">No São Mateus, <em>pertinho de você</em></h2>
 
           <ul class="info-list">
             <li>
-              <span class="info-icon" aria-hidden="true">📍</span>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              </span>
               <address>
                 <strong>Rua São Mateus, 872, Loja 02</strong>
                 <a href="https://www.google.com/maps/place/Loja+de+vinho+e+bebidas+-+Armaz%C3%A9m+do+Serra+Loja/@-21.7754753,-43.3546205,17z/data=!3m1!4b1!4m6!3m5!1s0x989b6c1c71ac99:0xce2bd3533fe7a0ff!8m2!3d-21.7754753!4d-43.3546205!16s%2Fg%2F11c3s95t_6?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">São Mateus, Juiz de Fora - MG</a>
@@ -368,7 +425,9 @@
             </li>
 
             <li>
-              <span class="info-icon" aria-hidden="true">☎</span>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9.2 8.8c.2 2.6 3.4 5.8 6 6l1-1.2-1.8-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-1.8Z"/></svg>
+              </span>
               <span>
                 <strong>WhatsApp</strong>
                 <a href="https://wa.me/5532999156840" target="_blank" rel="noopener noreferrer">(32) 99915-6840</a>
@@ -376,7 +435,9 @@
             </li>
 
             <li>
-              <span class="info-icon" aria-hidden="true">🕒</span>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              </span>
               <span>
                 <strong>Atendimento consultivo</strong>
                 Chame para pedir sugestões e fazer seu pedido
@@ -408,9 +469,17 @@
 
     <section class="faq-section section-padding" id="faq" aria-labelledby="faq-title">
       <div class="container faq-container">
-        <div class="section-heading section-heading-centered">
-          <p class="section-kicker">FAQ</p>
+        <div class="faq-heading">
+          <div class="chapter">
+            <span class="chapter-index">06</span>
+            <span class="section-eyebrow">FAQ</span>
+          </div>
           <h2 id="faq-title">Dúvidas frequentes</h2>
+          <div class="section-actions section-actions-left">
+            <a class="button button-primary" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Quero%20fazer%20meu%20pedido%20no%20Armaz%C3%A9m%20do%20Serra." target="_blank" rel="noopener noreferrer">
+              Quero fazer meu pedido
+            </a>
+          </div>
         </div>
 
         <div class="faq-list">
@@ -439,12 +508,6 @@
             <p>Não. A proposta é justamente facilitar a escolha com atendimento leve, próximo e consultivo.</p>
           </details>
         </div>
-
-        <div class="section-actions">
-          <a class="button button-primary" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Quero%20fazer%20meu%20pedido%20no%20Armaz%C3%A9m%20do%20Serra." target="_blank" rel="noopener noreferrer">
-            Quero fazer meu pedido
-          </a>
-        </div>
       </div>
     </section>
 
@@ -452,8 +515,8 @@
       <div class="container">
         <div class="final-cta-card">
           <div class="final-cta-content">
-            <p class="section-kicker">Fale com a loja</p>
-            <h2 id="final-cta-title">Produtos ideais para seus melhores momentos</h2>
+            <span class="section-eyebrow">Fale com a loja</span>
+            <h2 id="final-cta-title">Produtos ideais para seus <em>melhores momentos</em></h2>
             <p>
               Conte o momento, seu gosto e o orçamento.
               <br>
@@ -463,7 +526,7 @@
 
           <div class="final-cta-box">
             <h3>Vamos escolher?</h3>
-            <p>A conversa começa com apenas uma pergunta: <br>Qual é a ocasião?</p>
+            <p>A conversa começa com apenas uma pergunta: <br><span class="final-question">Qual é a ocasião?</span></p>
             <a class="button button-light button-full" href="https://wa.me/5532999156840?text=Ol%C3%A1%21%20Gostaria%20de%20encontrar%20a%20bebida%20ideal%20para%20a%20minha%20ocasi%C3%A3o." target="_blank" rel="noopener noreferrer">
               Falar no WhatsApp
             </a>
@@ -473,12 +536,12 @@
     </section>
   </main>
 
-  <footer class="site-footer site-footer-dark">
+  <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand footer-logo" href="#inicio" aria-label="Voltar ao início da página">
           <span class="brand-mark-logo" aria-hidden="true">
-            <img src="logo.png" alt="">
+            <img src="logo.png" alt="" width="150" height="150" loading="lazy">
           </span>
           <span class="brand-text">
             <span class="brand-name">Armazém do Serra Loja</span>
@@ -513,8 +576,16 @@
         </ul>
       </div>
     </div>
+
+    <div class="container footer-base">
+      <p class="footer-wordmark" aria-hidden="true"><span>Armazém do Serra</span></p>
+      <p class="footer-legal">Se beber, não dirija. Conteúdo destinado a maiores de 18 anos.</p>
+    </div>
   </footer>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/CustomEase.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
