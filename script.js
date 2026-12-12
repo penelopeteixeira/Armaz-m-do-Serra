@@ -226,17 +226,26 @@ if ("IntersectionObserver" in window && sections.length) {
   sections.forEach((section) => observer.observe(section));
 }
 
-/* ---------- Transições entre seções, controladas pelo scroll ----------
-   GSAP + ScrollTrigger com scrub: o progresso de cada timeline É a posição
-   do scroll. Rolar para cima devolve exatamente os estados anteriores, e
-   inverter no meio só muda o sentido, sem reinício. Nada de toggleActions.
-   Scroll nativo: sem pin, sem normalizeScroll, sem bloquear a rolagem.
+/* ---------- Motion por scroll: direção editorial, Nível 2 ----------
+   Ritmo da página (alto · silêncio · médio · médio · alto · silêncio):
 
-   Elenco (skill choreograph): só ganha movimento o que tem papel.
-   Títulos, textos, FAQ, mapa e marcas ficam parados: são leitura ou
-   interação, e um fade em cada seção seria ruído. */
+   Hero ........... ALTO    entrada CSS + saída em camadas de profundidade
+   Sobre .......... SILÊNCIO leitura: texto, pilares e marcas parados
+   Produtos ....... MÉDIO   uma revelação (o card principal) + profundidade
+                            dentro das molduras dos demais
+   Presentes ...... MÉDIO   a colagem se arruma e para; o texto não se move
+   Como funciona .. ALTO    narrativa: o filete percorre os passos e
+                            preenche cada número quando chega nele
+   Loja, FAQ, CTA . SILÊNCIO mapa, perguntas e o convite final em repouso
+   Rodapé ......... assinatura: a marca d'água desliza de leve
 
-const SCRUB = 0.4; // segundos para alcançar o scroll: suaviza a roda do mouse sem perder precisão
+   Tudo com scrub (o progresso É a posição do scroll), então rolar para cima
+   devolve exatamente os estados anteriores. Sem pin, sem normalizeScroll,
+   sem toggleActions. Os deslocamentos usam a propriedade CSS `translate`
+   (independente de `transform`), para nunca brigar com a entrada do hero
+   nem com o hover dos produtos. */
+
+const SCRUB = 0.4; // segundos para alcançar o scroll: suaviza a roda sem perder precisão
 
 const initScrollMotion = () => {
   const { gsap, ScrollTrigger } = window;
@@ -247,45 +256,67 @@ const initScrollMotion = () => {
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // Curva do projeto (--ease-out: cubic-bezier(0.23, 1, 0.32, 1)), sem
-  // aproximar com um ease embutido do GSAP.
+  // Curva do projeto (--ease-out: cubic-bezier(0.23, 1, 0.32, 1)).
   if (window.CustomEase) {
     gsap.registerPlugin(window.CustomEase);
     window.CustomEase.create("brand-out", "0.23, 1, 0.32, 1");
   } else {
     gsap.registerEase("brand-out", gsap.parseEase("power3.out"));
   }
+
   // Barra de endereço do mobile não dispara recálculo (evita saltos).
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const mm = gsap.matchMedia();
+  const move = (y, x = "0px") => ({ translate: `${x} ${y}` });
 
   mm.add(
     {
-      desktop: "(min-width: 721px) and (prefers-reduced-motion: no-preference)",
-      mobile: "(max-width: 720px) and (prefers-reduced-motion: no-preference)",
+      desktop: "(min-width: 961px)",
+      tablet: "(min-width: 721px) and (max-width: 960px)",
+      mobile: "(max-width: 720px)",
+      motion: "(prefers-reduced-motion: no-preference)",
     },
     (context) => {
-      const { desktop } = context.conditions;
-      // Mobile: deslocamentos menores e sem parallax (colunas viram pilha,
-      // a tela é estreita e o dedo rola rápido).
-      const k = desktop ? 1 : 0.6;
-      // Mesma curva do token --ease-out do style.css. Dentro do scrub ela
-      // molda o trecho de rolagem, não o tempo.
-      const ease = "brand-out";
+      const { desktop, tablet, mobile, motion } = context.conditions;
+      const wide = desktop || tablet;
 
-      /* 1. Hero → Sobre (só desktop): o hero se desfaz em camadas.
-         Lead: título (linhas sobem em velocidades diferentes, a primeira mais).
-         Support: texto e botões acompanham, sem esmaecer (legibilidade).
-         Arco desce devagar (mais fundo), legenda sobe rápido (mais perto).
-         Usa a propriedade CSS independente `translate`, não `transform`:
-         as animações CSS da entrada usam transform nos mesmos elementos, e
-         as duas se somam em vez de brigar. Por isso a timeline existe desde
-         o início e nunca "salta" para a posição do scroll ao ser criada. */
-      if (desktop && document.querySelector(".hero-section")) {
-        const lift = (selector, from, to) =>
-          tl.fromTo(selector, { translate: `0px ${from}` }, { translate: `0px ${to}` }, 0);
+      /* Como funciona: o número se preenche de latão. É mudança de cor,
+         não de posição, então fica também com movimento reduzido. */
+      const stepsGrid = document.querySelector(".steps-grid");
+      const steps = gsap.utils.toArray(".step-card");
+      const fill = (number) =>
+        gsap.fromTo(
+          number,
+          { color: "rgba(224, 189, 133, 0)" },
+          { color: "rgba(224, 189, 133, 0.92)", ease: "none" }
+        );
 
+      if (!motion) {
+        steps.forEach((step) => {
+          const number = step.querySelector(".step-number");
+
+          if (number) {
+            gsap.fromTo(
+              number,
+              { color: "rgba(224, 189, 133, 0)" },
+              {
+                color: "rgba(224, 189, 133, 0.92)",
+                ease: "none",
+                scrollTrigger: { trigger: step, start: "top 75%", end: "top 55%", scrub: true },
+              }
+            );
+          }
+        });
+
+        return;
+      }
+
+      /* 1. Hero → Sobre (desktop/tablet). Profundidade na saída: o título
+         sobe mais rápido que a página, linha a linha (a primeira viaja mais);
+         o arco fica para trás; a legenda, que está "na frente", sobe mais.
+         Ritmo: começa no topo e termina quando o hero sai. */
+      if (wide && document.querySelector(".hero-section")) {
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -296,181 +327,148 @@ const initScrollMotion = () => {
           },
         });
 
-        lift(".hero-title .line:nth-child(1)", "0px", "-90px");
-        lift(".hero-title .line:nth-child(2)", "0px", "-66px");
-        lift(".hero-title .line:nth-child(3)", "0px", "-46px");
-        lift('[data-hero="copy"], [data-hero="actions"]', "0px", "-28px");
-        lift(".hero-arch", "0%", "9%");
-        lift(".hero-visual figcaption", "0px", "-70px");
+        tl.fromTo(".hero-title .line:nth-child(1)", move("0px"), move("-90px"), 0)
+          .fromTo(".hero-title .line:nth-child(2)", move("0px"), move("-66px"), 0)
+          .fromTo(".hero-title .line:nth-child(3)", move("0px"), move("-46px"), 0)
+          .fromTo('[data-hero="copy"], [data-hero="actions"]', move("0px"), move("-28px"), 0)
+          .fromTo(".hero-arch", move("0%"), move("9%"), 0)
+          .fromTo(".hero-visual figcaption", move("0px"), move("-70px"), 0);
       }
 
-      /* 2. Sobre: os três pilares sobem em onda.
-         Distâncias decrescentes (lead viaja mais) e intervalos que encolhem. */
-      const aboutCards = gsap.utils.toArray(".about-card");
+      /* 2. Produtos — a única revelação de imagem da página.
+         O card principal (Vinhos) abre como uma janela que se alarga até a
+         moldura, sempre parcialmente visível (nada fica escondido de quem
+         rola rápido). Termina antes do card chegar ao centro da tela. */
+      const featureMedia = document.querySelector(".product-card-feature .product-media");
 
-      if (aboutCards.length) {
-        const tl = gsap.timeline({
-          defaults: { ease },
-          scrollTrigger: {
-            trigger: ".about-cards",
-            start: "top 88%",
-            end: "top 52%",
-            scrub: SCRUB,
-          },
-        });
+      if (featureMedia) {
+        const inset = mobile ? "6% 5% 6% 5%" : "12% 9% 12% 9%";
 
-        [36, 28, 22].forEach((distance, i) => {
-          if (aboutCards[i]) {
-            tl.fromTo(
-              aboutCards[i],
-              { y: distance * k, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.6 },
-              [0, 0.16, 0.28][i]
-            );
-          }
-        });
-      }
-
-      /* 3. Produtos: cada foto abre de baixo para cima (clip-path) enquanto o
-         card sobe. A coluna define o atraso, recalculado a cada resize
-         (start como função), então a onda corre da esquerda para a direita
-         em qualquer largura. A imagem em si fica livre para o hover. */
-      const productCards = gsap.utils.toArray(".product-card");
-      const columnOf = (card) => {
-        const left = card.getBoundingClientRect().left;
-        const lefts = [...new Set(productCards.map((c) => Math.round(c.getBoundingClientRect().left)))].sort(
-          (a, b) => a - b
-        );
-        return Math.max(0, lefts.indexOf(Math.round(left)));
-      };
-
-      productCards.forEach((card) => {
-        const media = card.querySelector(".product-media");
-        const content = card.querySelector(".product-card-content");
-
-        const tl = gsap.timeline({
-          defaults: { ease },
-          scrollTrigger: {
-            trigger: card,
-            start: () => `top ${96 - columnOf(card) * 5}%`,
-            end: () => `top ${62 - columnOf(card) * 5}%`,
-            scrub: SCRUB,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        tl.fromTo(card, { y: 48 * k }, { y: 0, duration: 1 }, 0);
-
-        if (media) {
-          tl.fromTo(
-            media,
-            { clipPath: "inset(22% 0% 0% 0% round 0.4rem)" },
-            { clipPath: "inset(0% 0% 0% 0% round 0.4rem)", duration: 1 },
-            0
-          );
-        }
-
-        if (content) {
-          tl.fromTo(content, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.35);
-        }
-      });
-
-      /* 4. Presentes (só desktop): parallax contínuo da galeria. Cada foto
-         corre a uma velocidade; o arco (primeira) viaja mais. Linear porque
-         é movimento constante ligado ao scroll. */
-      if (desktop) {
-        const galleryImages = gsap.utils.toArray(".gallery-grid img");
-        const travel = [70, -40, 46, -56];
-
-        if (galleryImages.length) {
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
+        gsap.fromTo(
+          featureMedia,
+          { clipPath: `inset(${inset} round 0.4rem)` },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 0.4rem)",
+            ease: "brand-out",
             scrollTrigger: {
-              trigger: ".gifts-section",
+              trigger: featureMedia,
+              start: "top 92%",
+              end: mobile ? "top 45%" : "top 30%",
+              scrub: SCRUB,
+            },
+          }
+        );
+      }
+
+      /* Os outros cinco cards não "entram": já estão lá. A foto desliza
+         dentro da própria moldura enquanto o card atravessa a tela —
+         profundidade discreta, linear, só em telas largas. */
+      if (wide) {
+        root.classList.add("has-frame-depth");
+
+        gsap.utils.toArray(".product-card:not(.product-card-feature) .product-image").forEach((img) => {
+          gsap.fromTo(img, move("-4.5%"), {
+            ...move("4.5%"),
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.closest(".product-card"),
               start: "top bottom",
               end: "bottom top",
+              scrub: true,
+            },
+          });
+        });
+      }
+
+      /* 3. Presentes (desktop) — a colagem se arruma. As quatro fotos chegam
+         de alturas diferentes e se acomodam na composição quando a galeria
+         alcança o terço superior; daí em diante ficam paradas para a leitura.
+         O arco (primeira foto) é o lead e viaja mais. */
+      if (desktop) {
+        const gallery = gsap.utils.toArray(".gallery-grid img");
+        const from = ["150px", "70px", "190px", "110px"];
+
+        if (gallery.length) {
+          const tl = gsap.timeline({
+            defaults: { ease: "brand-out" },
+            scrollTrigger: {
+              trigger: ".gallery-grid",
+              start: "top bottom",
+              end: "top 22%",
               scrub: SCRUB,
             },
           });
 
-          galleryImages.forEach((img, i) => {
-            const t = travel[i % travel.length];
-            tl.fromTo(img, { y: t / 2 }, { y: -t / 2 }, 0);
+          gallery.forEach((img, i) => {
+            tl.fromTo(img, move(from[i % from.length]), { ...move("0px"), duration: 1 }, i === 0 ? 0 : 0.06 + i * 0.03);
           });
         }
       }
 
-      /* 5. Como funciona: causa e efeito. O filete de latão percorre o topo e
-         cada passo surge quando o filete chega à sua coluna. No mobile os
-         passos empilham, então o filete corre e os passos seguem em ordem. */
-      const stepsGrid = document.querySelector(".steps-grid");
-      const steps = gsap.utils.toArray(".step-card");
-
+      /* 4. Como funciona — causa e efeito. O filete de latão percorre o topo
+         e cada número se preenche no instante em que o filete o alcança.
+         Textos e títulos ficam parados (são lidos). No mobile os passos
+         empilham: o filete corre sozinho e cada número se preenche ao
+         cruzar a parte de cima da tela. */
       if (stepsGrid && steps.length) {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: stepsGrid,
-            start: "top 86%",
-            end: desktop ? "top 40%" : "bottom 70%",
-            scrub: SCRUB,
-          },
-        });
+        if (wide) {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: stepsGrid,
+              start: "top 82%",
+              end: "top 40%",
+              scrub: SCRUB,
+            },
+          });
 
-        tl.fromTo(stepsGrid, { "--rule": 0 }, { "--rule": 1, duration: 1, ease: "none" }, 0);
+          tl.fromTo(stepsGrid, { "--rule": 0 }, { "--rule": 1, duration: 1, ease: "none" }, 0);
 
-        steps.forEach((step, i) => {
-          const at = [0.02, 0.3, 0.55][i] ?? i * 0.25;
-          const number = step.querySelector(".step-number");
-          const text = step.querySelectorAll("h3, p");
+          // Cada número começa quando o filete chega à borda da sua coluna.
+          steps.forEach((step, i) => {
+            const number = step.querySelector(".step-number");
+            if (number) {
+              const at = step.offsetLeft / stepsGrid.offsetWidth;
+              tl.add(fill(number).duration(0.16), Math.min(at, 0.84));
+            }
+          });
+        } else {
+          gsap.fromTo(
+            stepsGrid,
+            { "--rule": 0 },
+            {
+              "--rule": 1,
+              ease: "none",
+              scrollTrigger: { trigger: stepsGrid, start: "top 88%", end: "top 60%", scrub: SCRUB },
+            }
+          );
 
-          if (number) {
-            tl.fromTo(number, { y: 40 * k, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease }, at);
-          }
-
-          if (text.length) {
-            tl.fromTo(text, { y: 14 * k, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease }, at + 0.08);
-          }
-        });
+          steps.forEach((step) => {
+            const number = step.querySelector(".step-number");
+            if (number) {
+              gsap.fromTo(
+                number,
+                { color: "rgba(224, 189, 133, 0)" },
+                {
+                  color: "rgba(224, 189, 133, 0.92)",
+                  ease: "none",
+                  scrollTrigger: { trigger: step, start: "top 72%", end: "top 52%", scrub: SCRUB },
+                }
+              );
+            }
+          });
+        }
       }
 
-      /* 6. CTA final: o cartão "abre" (clip-path com o mesmo raio) e o
-         conteúdo sobe junto, na mesma família de tempo. */
-      const finalCard = document.querySelector(".final-cta-card");
-
-      if (finalCard) {
-        const tl = gsap.timeline({
-          defaults: { ease },
-          scrollTrigger: {
-            trigger: finalCard,
-            start: "top 92%",
-            end: "top 50%",
-            scrub: SCRUB,
-          },
-        });
-
-        tl.fromTo(
-          finalCard,
-          { clipPath: `inset(8% ${desktop ? 6 : 3}% 8% ${desktop ? 6 : 3}% round 0.75rem)` },
-          { clipPath: "inset(0% 0% 0% 0% round 0.75rem)", duration: 1 },
-          0
-        ).fromTo(
-          ".final-cta-content, .final-cta-box",
-          { y: 30 * k },
-          { y: 0, duration: 1 },
-          0
-        );
-      }
-
-      /* 7. Rodapé: a marca d'água desliza na horizontal enquanto o rodapé
-         entra. Decoração, linear, cortada pelo próprio parágrafo. */
+      /* 5. Rodapé — assinatura. A marca d'água desliza na horizontal
+         enquanto o rodapé entra, linear, cortada pelo próprio parágrafo. */
       const wordmark = document.querySelector(".footer-wordmark > span");
 
       if (wordmark) {
         gsap.fromTo(
           wordmark,
-          { xPercent: 8 * k },
+          { xPercent: mobile ? 5 : 8 },
           {
-            xPercent: -4 * k,
+            xPercent: mobile ? -2 : -4,
             ease: "none",
             scrollTrigger: {
               trigger: ".site-footer",
@@ -481,6 +479,8 @@ const initScrollMotion = () => {
           }
         );
       }
+
+      return () => root.classList.remove("has-frame-depth");
     }
   );
 

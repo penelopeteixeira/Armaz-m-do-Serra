@@ -1121,6 +1121,13 @@ h2 em {
   aspect-ratio: auto;
 }
 
+/* Profundidade dentro da moldura (script.js, telas largas): a foto fica
+   um pouco maior que a moldura para poder deslizar sem mostrar bordas.
+   `scale` é a propriedade independente: soma com o hover, não o substitui. */
+.has-frame-depth .product-card:not(.product-card-feature) .product-image {
+  scale: 1.1;
+}
+
 .product-card-content {
   display: grid;
   grid-template-columns: auto 1fr;
