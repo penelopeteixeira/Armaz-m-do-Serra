@@ -1420,8 +1420,6 @@ address {
   width: 100%;
   height: clamp(22rem, 38vw, 32rem);
   border: 0;
-  /* mapa tonalizado para não brigar com a paleta */
-  filter: grayscale(0.85) sepia(0.18) contrast(1.02) brightness(0.92);
 }
 
 /* ---------- FAQ ---------- */
